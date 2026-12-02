@@ -1,0 +1,17 @@
+# Папки Visual Studio
+.vs/
+Debug/
+Release/
+x64/
+x86/
+
+# Файлы сборки
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.pch
+
+# Прочее
+*.log
