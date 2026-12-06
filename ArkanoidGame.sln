@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arkanoid.Core", "Arkanoid.C
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arkanoid.ConsoleApp", "Arkanoid.ConsoleApp\Arkanoid.ConsoleApp.csproj", "{D2C80C87-1A1F-43D1-A76D-391592B7DF4A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arkanoid.WpfApp", "Arkanoid.WpfApp\Arkanoid.WpfApp.csproj", "{07E903B1-4F78-4C8C-98FD-9B1F962442EF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,8 +43,23 @@ Global
 		{D2C80C87-1A1F-43D1-A76D-391592B7DF4A}.Release|x64.Build.0 = Release|Any CPU
 		{D2C80C87-1A1F-43D1-A76D-391592B7DF4A}.Release|x86.ActiveCfg = Release|Any CPU
 		{D2C80C87-1A1F-43D1-A76D-391592B7DF4A}.Release|x86.Build.0 = Release|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Debug|x64.Build.0 = Debug|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Debug|x86.Build.0 = Debug|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Release|x64.ActiveCfg = Release|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Release|x64.Build.0 = Release|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Release|x86.ActiveCfg = Release|Any CPU
+		{07E903B1-4F78-4C8C-98FD-9B1F962442EF}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5FE60AF7-9261-4EF7-A8A4-077EA921F64D}
 	EndGlobalSection
 EndGlobal

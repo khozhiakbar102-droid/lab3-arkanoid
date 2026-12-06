@@ -214,20 +214,27 @@ public class GameSession
 
     private static void ResolveBallBrickBounce(Ball ball, BrickBase brick)
     {
-        double overlapLeft = ball.Bounds.Right - brick.Bounds.X;
-        double overlapRight = brick.Bounds.Right - ball.Bounds.X;
-        double overlapTop = ball.Bounds.Bottom - brick.Bounds.Y;
-        double overlapBottom = brick.Bounds.Bottom - ball.Bounds.Y;
+        BoundingBox b = ball.Bounds;
+        BoundingBox br = brick.Bounds;
 
-        double minHorizontal = Math.Min(overlapLeft, overlapRight);
-        double minVertical = Math.Min(overlapTop, overlapBottom);
+        double overlapLeft = b.Right - br.X;
+        double overlapRight = br.Right - b.X;
+        double overlapTop = b.Bottom - br.Y;
+        double overlapBottom = br.Bottom - b.Y;
 
-        if (minHorizontal < minVertical)
+        double minOverlapX = Math.Min(overlapLeft, overlapRight);
+        double minOverlapY = Math.Min(overlapTop, overlapBottom);
+
+        if (minOverlapX < minOverlapY)
         {
+            double newX = overlapLeft < overlapRight ? br.X - ball.Size : br.Right;
+            ball.Position = new Vector2D(newX, ball.Position.Y);
             ball.BounceHorizontal();
         }
         else
         {
+            double newY = overlapTop < overlapBottom ? br.Y - ball.Size : br.Bottom;
+            ball.Position = new Vector2D(ball.Position.X, newY);
             ball.BounceVertical();
         }
     }

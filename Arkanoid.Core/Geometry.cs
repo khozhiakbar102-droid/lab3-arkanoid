@@ -76,6 +76,24 @@ public class Paddle : ICollidable
             X = Math.Max(0, fieldWidth - Width);
         }
     }
+
+    /// <summary>
+    /// Плавное перемещение платформы с учётом шага времени (для ГПИ).
+    /// </summary>
+    /// <param name="direction">-1 влево, +1 вправо.</param>
+    public void MoveSmooth(double direction, double deltaTime, double fieldWidth)
+    {
+        double smoothSpeed = Speed * 16.0;
+        X = Math.Clamp(X + direction * smoothSpeed * deltaTime, 0, fieldWidth - Width);
+    }
+
+    /// <summary>
+    /// Центрирует платформу по заданной логической координате X (для управления мышью).
+    /// </summary>
+    public void MoveToCenter(double centerX, double fieldWidth)
+    {
+        X = Math.Clamp(centerX - Width / 2.0, 0, fieldWidth - Width);
+    }
 }
 
 /// <summary>
@@ -119,12 +137,6 @@ public class Ball : ICollidable
     {
         Position += Velocity * deltaTime;
     }
-
-    /// <summary>
-    /// Инвертирует горизонтальную составляющую скорости.
-    /// </summary>
-    public void BounceHorizontal() => Velocity = new Vector2D(-Velocity.X, Velocity.Y);
-
     /// <summary>
     /// Инвертирует вертикальную составляющую скорости.
     /// </summary>
@@ -161,5 +173,30 @@ public class Ball : ICollidable
     public void ScaleSpeed(double multiplier)
     {
         Velocity *= multiplier;
+    }
+
+    public void BounceHorizontal()
+    {
+        Velocity = new Vector2D(-Velocity.X, Velocity.Y);
+        EnsureMinimumVerticalVelocity();
+    }
+
+    /// <summary>
+    /// Гарантирует, что вертикальная составляющая скорости не станет слишком малой.
+    /// </summary>
+    public void EnsureMinimumVerticalVelocity(double minRatio = 0.25)
+    {
+        double speed = Math.Sqrt(Velocity.X * Velocity.X + Velocity.Y * Velocity.Y);
+        if (speed <= 0.001) return;
+
+        double minVy = speed * minRatio;
+        if (Math.Abs(Velocity.Y) < minVy)
+        {
+            double signY = Velocity.Y >= 0 ? 1.0 : -1.0;
+            double signX = Velocity.X >= 0 ? 1.0 : -1.0;
+            double newVy = signY * minVy;
+            double newVx = signX * Math.Sqrt(Math.Max(0, speed * speed - newVy * newVy));
+            Velocity = new Vector2D(newVx, newVy);
+        }
     }
 }
